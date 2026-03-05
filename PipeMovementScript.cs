@@ -5,6 +5,7 @@ public class PipeMovementScript : MonoBehaviour
 {
 
     public float moveSpeed =5;
+    public float leftBound=-45;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +17,10 @@ public class PipeMovementScript : MonoBehaviour
     {
 
         transform.position += Vector3.left * moveSpeed * Time.deltaTime;
+        if(transform.position.x<leftBound)
+        {
+            Destroy(gameObject);
+        }
         
     }
 }
