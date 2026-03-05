@@ -3,7 +3,7 @@ using System.Collections;
 public class PipeSpawnerScript : MonoBehaviour
 {
     public GameObject pipe;
-    public  float spawnRate=3f;
+    public  float spawnRate=3.5f;
     private float timer=0;
 
     public float heightOffset=6f;
