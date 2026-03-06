@@ -7,6 +7,10 @@ public class BirdScript : MonoBehaviour
     public float flapStrength;
 
     public LogicScript logic;
+    // Flag to prevent multiple game over calls
+    private bool isDead = false;
+    // Optional offset so the bird dies slightly before fully leaving the view
+    public float bottomOffset = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,9 +27,15 @@ public class BirdScript : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+   
+
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-       logic.gameOver();
+        if (isDead) return;
+
+        // Non-trigger collisions (e.g. pipe bodies) should end the game
+        isDead = true;
+        logic.gameOver();
     }
 
 
